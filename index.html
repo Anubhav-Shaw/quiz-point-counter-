@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Point Counter</title>
+    <style>
+        /* CSS Styling for a clean, modern look */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 700px; 
+            margin: 2rem auto; 
+            padding: 2rem; 
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Input Form */
+        .add-player-form { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 30px; 
+        }
+        
+        input[type="text"] { 
+            padding: 10px; 
+            flex-grow: 1; 
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Player List */
+        .player-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 15px; 
+            margin-bottom: 10px;
+            background: #fafafa;
+            border: 1px solid #e1e1e1;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .player-row:hover {
+            background: #f1f1f1;
+        }
+
+        .player-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+        }
+
+        .player-name { 
+            font-weight: bold; 
+            font-size: 1.2rem; 
+            min-width: 150px; 
+            word-break: break-word;
+        }
+
+        .player-score { 
+            font-size: 1.5rem; 
+            font-weight: 900;
+            color: #3498db; 
+            min-width: 60px; 
+        }
+
+        /* Buttons */
+        .controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        button { 
+            padding: 8px 12px; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .btn-add-main { background: #2ecc71; color: white; }
+        .btn-point { background: #f39c12; color: white; }
+        .btn-delete { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+
+    <h2>🏆 Quiz Point Counter</h2>
+    
+    <div class="add-player-form">
+        <input type="text" id="newPlayerName" placeholder="Type a player's name...">
+        <button class="btn-add-main" onclick="addPlayer()">Add Player</button>
+    </div>
+
+    <div id="playerContainer">
+        </div>
+
+    <script>
+        // JavaScript Logic
+        let players = [];
+        let nextId = 1;
+
+        // Function to refresh the screen with the current list of players
+        function renderPlayers() {
+            const container = document.getElementById('playerContainer');
+            container.innerHTML = ''; // Clear current list
+
+            players.forEach(player => {
+                const row = document.createElement('div');
+                row.className = 'player-row';
+
+                // Constructing the HTML for each player row
+                row.innerHTML = `
+                    <div class="player-info">
+                        <span class="player-name">${player.name}</span>
+                        <span class="player-score">${player.score}</span>
+                    </div>
+                    <div class="controls">
+                        <button class="btn-point" onclick="updateScore(${player.id}, 5)">+ 5</button>
+                        <button class="btn-point" onclick="updateScore(${player.id}, 10)">+ 10</button>
+                        <button class="btn-point" onclick="updateScore(${player.id}, 20)">+ 20</button>
+                        <button class="btn-delete" onclick="deletePlayer(${player.id})">Delete</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // Function to handle adding a new player
+        function addPlayer() {
+            const input = document.getElementById('newPlayerName');
+            const name = input.value.trim();
+
+            if (name !== "") {
+                players.push({ id: nextId++, name: name, score: 0 });
+                input.value = ''; // Clear the input field
+                renderPlayers();  // Refresh UI
+            }
+        }
+
+        // Function to handle adding points
+        function updateScore(id, points) {
+            const player = players.find(p => p.id === id);
+            if (player) {
+                player.score += points;
+                renderPlayers(); // Refresh UI to show new score
+            }
+        }
+
+        // Function to handle deleting a player mid-game
+        function deletePlayer(id) {
+            players = players.filter(p => p.id !== id);
+            renderPlayers(); // Refresh UI to remove the player
+        }
+
+        // Quality of life feature: Allow pressing "Enter" on the keyboard to add a player
+        document.getElementById('newPlayerName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addPlayer();
+            }
+        });
+    </script>
+</body>
+</html>
