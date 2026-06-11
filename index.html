@@ -134,9 +134,9 @@
                         <span class="player-score">${player.score}</span>
                     </div>
                     <div class="controls">
-                        <button class="btn-point" onclick="updateScore(${player.id}, 5)">+ 5</button>
-                        <button class="btn-point" onclick="updateScore(${player.id}, 10)">+ 10</button>
-                        <button class="btn-point" onclick="updateScore(${player.id}, 20)">+ 20</button>
+                        <button class="btn-point" onclick="updateScore(${player.id}, -5)">- 5</button>
+                        <button class="btn-point" onclick="updateScore(${player.id}, -10)">- 10</button>
+                        <button class="btn-point" onclick="updateScore(${player.id}, +30)">+ 30</button>
                         <button class="btn-delete" onclick="deletePlayer(${player.id})">Delete</button>
                     </div>
                 `;
